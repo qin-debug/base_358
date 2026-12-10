@@ -230,15 +230,7 @@ struct dhcp netif_dhcp;
 struct autoip netif_autoip;
 #endif /* LWIP_AUTOIP */
 
-/* stores the tests start time, in seconds, in order to know how much time elapsed since the tests started */
-#if defined(USING_RTD)
-uint32 start_time = 0;
-#else /* USING_RTD */
-uint32_t start_time = 0;
-#endif /* USING_RTD */
 
-/* stores the maximum time the tests can run, in seconds, in order to know when to shutdown the stack  */
-uint32 tests_timeout = 1200;
 
 extern void sysarch_init(void);
 
@@ -441,14 +433,7 @@ lwiperf_report(void *arg, enum lwiperf_report_type report_type,
 }
 #endif /* LWIP_LWIPERF_APP */
 
-#if LWIP_MDNS_RESPONDER && LWIP_HTTPD_APP
-static void srv_txt(struct mdns_service *service, void *txt_userdata)
-{
-   err_t res = mdns_resp_add_service_txtitem(service, "path=/", 6);
-   LWIP_ERROR("mdns add service txt failed\n", (res == (err_t)ERR_OK), return);
-   LWIP_UNUSED_ARG(txt_userdata);
-}
-#endif
+
 
 /* This function initializes applications
  * Implements apps_init_Activity
@@ -456,96 +441,7 @@ static void srv_txt(struct mdns_service *service, void *txt_userdata)
 static void
 apps_init(void)
 {
-#if LWIP_DNS_APP && LWIP_DNS
-  /* wait until the netif is up (for dhcp, autoip or ppp) */
-  sys_timeout(5000, dns_dorequest, NULL);
-#endif /* LWIP_DNS_APP && LWIP_DNS */
 
-#if LWIP_CHARGEN_APP && LWIP_SOCKET
-  chargen_init();
-#endif /* LWIP_CHARGEN_APP && LWIP_SOCKET */
-
-#if LWIP_NETBIOS_APP && LWIP_UDP
-  netbiosns_init();
-#ifndef NETBIOS_LWIP_NAME
-#if LWIP_NETIF_HOSTNAME
-  netbiosns_set_name(netif_default->hostname);
-#else
-  netbiosns_set_name("NETBIOSLWIPDEV");
-#endif
-#endif
-#endif /* LWIP_NETBIOS_APP && LWIP_UDP */
-
-#if LWIP_HTTPD_APP && LWIP_TCP
-#if LWIP_HTTPD_APP_NETCONN
-  http_server_netconn_init();
-#else /* LWIP_HTTPD_APP_NETCONN */
-  httpd_init();
-#endif /* LWIP_HTTPD_APP_NETCONN */
-#endif /* LWIP_HTTPD_APP && LWIP_TCP */
-
-#if LWIP_MDNS_RESPONDER
-  mdns_resp_init();
-#if LWIP_NETIF_HOSTNAME
-  (void)mdns_resp_add_netif(netif_default, netif_default->hostname);
-#else
-  (void)mdns_resp_add_netif(netif_default, "lwip");
-#endif
-#if LWIP_HTTPD_APP
-  (void)mdns_resp_add_service(netif_default, "lwipweb", "_http", DNSSD_PROTO_TCP, (u16_t)HTTPD_SERVER_PORT, srv_txt, NULL);
-#endif
-#endif
-
-#if LWIP_NETIO_APP && LWIP_TCP
-  netio_init();
-#endif /* LWIP_NETIO_APP && LWIP_TCP */
-
-#if LWIP_RTP_APP && LWIP_SOCKET && LWIP_IGMP
-  rtp_init();
-#endif /* LWIP_RTP_APP && LWIP_SOCKET && LWIP_IGMP */
-
-#if LWIP_SNTP_APP && LWIP_SOCKET
-  sntp_init();
-#endif /* LWIP_SNTP_APP && LWIP_SOCKET */
-
-#if LWIP_SHELL_APP && LWIP_NETCONN
-  shell_init();
-#endif /* LWIP_SHELL_APP && LWIP_NETCONN */
-#if LWIP_TCPECHO_APP
-#if LWIP_NETCONN && LWIP_TCPECHO_APP_NETCONN
-  tcpecho_init();
-#else /* LWIP_NETCONN && LWIP_TCPECHO_APP_NETCONN */
-  tcpecho_raw_init();
-#endif
-#endif /* LWIP_TCPECHO_APP && LWIP_NETCONN */
-#if LWIP_UDPECHO_APP
-#if LWIP_NETCONN && LWIP_UDPECHO_APP_NETCONN
-  for(int i = 0; i < NETIF_NUMBER; i++)
-  {
-    udpecho_init(&network_interfaces[i]);
-  }
-#else /* LWIP_NETCONN && LWIP_UDPECHO_APP_NETCONN */
-  udpecho_raw_init();
-#endif /* LWIP_NETCONN && LWIP_UDPECHO_APP_NETCONN */
-#endif /* LWIP_UDPECHO_APP */
-#if LWIP_LWIPERF_APP
-  (void)lwiperf_start_tcp_server_default(lwiperf_report, NULL);
-#endif
-#if LWIP_SOCKET_EXAMPLES_APP && LWIP_SOCKET
-  socket_examples_init();
-#endif /* LWIP_SOCKET_EXAMPLES_APP && LWIP_SOCKET */
-
-#if !NO_SYS
-  /* Start code coverage thread */
-  for(int i = 0; i < NETIF_NUMBER; i++)
-  {
-    Coverage_init(&network_interfaces[i]);
-  }
-#endif /* !NO_SYS */
-
-#ifdef LWIP_APP_INIT
-  LWIP_APP_INIT();
-#endif
 }
 
 /* This function initializes this lwIP test. When NO_SYS=1, this is done in
@@ -562,8 +458,7 @@ test_init(void* arg)
   LWIP_ASSERT("init_sem != NULL", init_sem != NULL);
 #endif /* NO_SYS */
 
-  start_time = OsIf_GetMilliseconds();
-  start_time = start_time / (double)1000;
+
 
   /* init network interfaces */
 
@@ -619,24 +514,6 @@ static void mainLoopTask(void* pvParameters)
   sys_msleep(5000);
 
 #endif /* NO_SYS */
-
-#if defined(USING_RTD)
-  uint32 time_now = OsIf_GetMilliseconds();
-#else /* USING_RTD */
-  uint32_t time_now = OSIF_GetMilliseconds();
-#endif /* USING_RTD */
-  time_now = time_now / (double)1000;
-
-  /* If more than expected time passed during tests execution, shut down the stack */
-  if (time_now - start_time >= tests_timeout)
-  {
-    for(int i = 0 ; i < NETIF_NUMBER ; i++)
-    {
-      Tcpip_EthernetifShutdown(&network_interfaces[i]);
-    }
-
-    end_tcpip_execution(NULL);
-  }
 
   }
 

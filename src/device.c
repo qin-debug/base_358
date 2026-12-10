@@ -29,7 +29,7 @@
 #include "OsIf.h"
 #include "Platform.h"
 #include "Eth_43_GMAC.h"
-
+#include "rtl8211.h"
 #ifndef USING_OS_FREERTOS
 #include "Gpt.h"
 #endif
@@ -76,4 +76,5 @@ void device_init(void)
 
     /* Initialize and enable the GMAC module */
     Eth_43_GMAC_Init(NULL_PTR);
+    rtl8211_config_status = Rtl8211_ConfigureFromMac();
 }

@@ -105,6 +105,9 @@ extern "C"{
 #endif /* defined(ETH_43_GMAC_MACSEC_SUPPORT) */
 
 
+#if !defined(ETH_43_GMAC_MDIO_CLAUSE22_API)
+    #define ETH_43_GMAC_MDIO_CLAUSE22_API    (STD_ON)
+#endif /* !defined(ETH_43_GMAC_MDIO_CLAUSE22_API) */
 
 
 

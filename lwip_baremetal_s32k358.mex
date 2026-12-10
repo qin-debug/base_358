@@ -867,7 +867,7 @@
                                  <setting name="EthCtrEgressHardwareSupportedDataTransferThreshold" value="0"/>
                                  <setting name="EthCtrlConfigSwBufferHandling" value="false"/>
                                  <setting name="EthCtrlEnableEgressHardwareSupportedDataTransfer" value="false"/>
-                                 <setting name="EthCtrlEnableMii" value="false"/>
+                                 <setting name="EthCtrlEnableMii" value="true"/>
                                  <setting name="EthCtrlEnableMmd" value="false"/>
                                  <setting name="EthCtrlEnableRxInterrupt" value="false"/>
                                  <setting name="EthCtrlEnableTxInterrupt" value="false"/>
