@@ -1,0 +1,7 @@
+# 编译输出目录
+Debug_FLASH/
+Release_FLASH/
+
+# 临时文件
+*.tmp
+*.log
