@@ -14,5 +14,6 @@ Std_ReturnType Rtl8211_ConfigureFromMac(void);
 extern volatile Std_ReturnType rtl8211_config_status;
 
 void Rtl8211_Scan(void);
+void Rtl8211_ReadLinkStatus(void);
 
 #endif

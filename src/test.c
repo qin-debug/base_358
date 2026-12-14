@@ -150,7 +150,7 @@
 
 /* include the port-dependent configuration */
 #include "lwipcfg.h"
-
+#include "auv_udp.h"
 /* applications includes */
 
 #if LWIP_HTTPD_APP
@@ -438,10 +438,11 @@ lwiperf_report(void *arg, enum lwiperf_report_type report_type,
 /* This function initializes applications
  * Implements apps_init_Activity
  */
-static void
-apps_init(void)
-{
+static volatile err_t auv_udp_init_status = ERR_INPROGRESS;
 
+static void apps_init(void)
+{
+    auv_udp_init_status = AuvUdp_Init();
 }
 
 /* This function initializes this lwIP test. When NO_SYS=1, this is done in

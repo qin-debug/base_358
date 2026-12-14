@@ -16,6 +16,7 @@
  */
  
 #include "device.h"
+#include "rtl8211.h"
 
 /* The actual TCP/IP test */
 extern void start_example(void);
@@ -24,7 +25,7 @@ extern void start_example(void);
 int main(void)
 {
     device_init();
-
+    Rtl8211_ReadLinkStatus();
     start_example();
 
     return 0;

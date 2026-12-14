@@ -108,3 +108,38 @@ Std_ReturnType Rtl8211_ConfigureFromMac(void)
         RTL8211_CTRL_IDX, RTL8211_PHY_ADDR,
         0U, basic_control);
 }
+
+/* 在 S32DS 的 Expressions 中观察这两个变量 */
+volatile uint16 rtl8211_physr = 0U;
+volatile Std_ReturnType rtl8211_link_read_status = E_NOT_OK;
+
+void Rtl8211_ReadLinkStatus(void)
+{
+    uint16 value = 0U;
+    Std_ReturnType read_status;
+    Std_ReturnType restore_status;
+
+    rtl8211_link_read_status = E_NOT_OK;
+    rtl8211_physr = 0U;
+
+    /* 写寄存器 31，选择 PHY 状态寄存器所在的页 */
+    if (Eth_43_GMAC_WriteMii(RTL8211_CTRL_IDX, RTL8211_PHY_ADDR,
+                             31U, 0x0A43U) != E_OK)
+    {
+        return;
+    }
+
+    /* 读取寄存器 0x1A，获取当前链路、速率和双工状态 */
+    read_status = Eth_43_GMAC_ReadMii(RTL8211_CTRL_IDX, RTL8211_PHY_ADDR,
+                                      0x1AU, &value);
+
+    /* 即使读取失败，也尝试切回标准页 */
+    restore_status = Eth_43_GMAC_WriteMii(RTL8211_CTRL_IDX, RTL8211_PHY_ADDR,
+                                          31U, 0U);
+
+    if ((read_status == E_OK) && (restore_status == E_OK))
+    {
+        rtl8211_physr = value;
+        rtl8211_link_read_status = E_OK;
+    }
+}
