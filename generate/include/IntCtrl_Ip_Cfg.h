@@ -79,6 +79,8 @@ extern void PIT_0_ISR(void);
 extern void GMAC0_CH0_TX_IRQHandler(void);
 extern void GMAC0_CH0_RX_IRQHandler(void);
 extern void GMAC0_Common_IRQHandler(void);
+extern void CAN5_ORED_IRQHandler(void);
+extern void CAN5_ORED_0_31_MB_IRQHandler(void);
 #define PLATFORM_STOP_SEC_CONFIG_DATA_UNSPECIFIED
 #include "Platform_MemMap.h"
 

@@ -36,6 +36,8 @@
 								<option id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries.1478639734" name="Libraries support" superClass="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries" useByScannerDiscovery="false" value="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries.newlib_nano_noio" valueType="enumerated"/>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="gnu.c.compiler.option.include.paths.117601287" name="Include paths (-I)" superClass="gnu.c.compiler.option.include.paths" useByScannerDiscovery="false" valueType="includePath">
 									<listOptionValue builtIn="false" value="../RTD/include"/>
+									<listOptionValue builtIn="false" value="D:/NXP/S32DS.3.6.12/S32DS/software/PlatformSDK_S32K3/RTD/CanIf_TS_T40D34M70I1R0/include"/>
+									<listOptionValue builtIn="false" value="&quot;D:\NXP\S32DS.3.6.12\S32DS\software\PlatformSDK_S32K3\RTD\EcuM_TS_T40D34M70I1R0\include&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/config}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/include}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/src}&quot;"/>
@@ -153,6 +155,8 @@
 								<option id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.assembler.option.target.libraries.697630724" name="Libraries support" superClass="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.assembler.option.target.libraries" value="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.assembler.option.target.libraries.newlib_nano_noio" valueType="enumerated"/>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="gnu.both.asm.option.include.paths.1232193236" name="Include paths (-I)" superClass="gnu.both.asm.option.include.paths" useByScannerDiscovery="false" valueType="includePath">
 									<listOptionValue builtIn="false" value="../RTD/include"/>
+									<listOptionValue builtIn="false" value="D:/NXP/S32DS.3.6.12/S32DS/software/PlatformSDK_S32K3/RTD/CanIf_TS_T40D34M70I1R0/include"/>
+									<listOptionValue builtIn="false" value="&quot;D:\NXP\S32DS.3.6.12\S32DS\software\PlatformSDK_S32K3\RTD\EcuM_TS_T40D34M70I1R0\include&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/config}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/include}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/src}&quot;"/>
@@ -243,9 +247,9 @@
 		<COND_TOOLCHAIN_INCLUDES>stacks/tcpip/lwip/src/include;stacks/tcpip/code;stacks/tcpip/code/ports/platform/generic/gcc/setting;stacks/tcpip/code/ports/osif/rtd;stacks/tcpip/code/ports/netif/ethif/rtd;stacks/tcpip/code/ports/OS/baremetal;</COND_TOOLCHAIN_INCLUDES>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.internal.core.toolchainScriptProfile">
-		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.gpt;platform.driver.Platform;platform.driver.clock;platform.middleware.tcpip;platform.driver.osif;platform.driver.mcu;platform.driver.port;platform.driver.eth_43_gmac;platform.middleware.baremetal</COND_TOOLCHAIN_COMPONENTS_OPTION>
+		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.gpt;platform.driver.Platform;platform.driver.Can_43_FLEXCAN;platform.driver.clock;platform.middleware.tcpip;platform.driver.osif;platform.driver.mcu;platform.driver.ecum;platform.driver.port;platform.driver.eth_43_gmac;platform.driver.CanIf;platform.middleware.baremetal</COND_TOOLCHAIN_COMPONENTS_OPTION>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.core">
-		<sdkComponents>platform.driver.tspc_port;platform.driver.rte_port;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.det;platform.driver.Platform;platform.driver.rte_platform;platform.driver.clock;platform.driver.rte_mcu;platform.middleware.tcpip;platform.driver.osif;platform.driver.mcu;platform.driver.eth_43_gmac;platform.driver.rte_eth;platform.driver.ethif;platform.driver.ethswt;platform.driver.ethtrcv;platform.driver.port;platform.middleware.baremetal;platform.os.freertos;platform.driver.rte_osif;platform.driver.mka;platform.driver.pins</sdkComponents>
+		<sdkComponents>platform.driver.tspc_port;platform.driver.rte_port;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.det;platform.driver.Platform;platform.driver.rte_platform;platform.driver.clock;platform.driver.rte_mcu;platform.middleware.tcpip;platform.driver.osif;platform.driver.mcu;platform.driver.eth_43_gmac;platform.driver.rte_eth;platform.driver.ethif;platform.driver.ethswt;platform.driver.ethtrcv;platform.driver.port;platform.middleware.baremetal;platform.os.freertos;platform.driver.rte_osif;platform.driver.mka;platform.driver.pins;platform.driver.Can_43_FLEXCAN;platform.driver.rte_can;platform.driver.CanIf;platform.driver.ecum</sdkComponents>
 	</storageModule>
 </cproject>

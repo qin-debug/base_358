@@ -71,6 +71,8 @@
                      </pin_features>
                   </pin>
                   <pin peripheral="GMAC0" signal="gmac0_mii_rmii_rgmii_mdc" pin_num="46" pin_signal="PTE8"/>
+                  <pin peripheral="CAN5" signal="can5_tx" pin_num="92" pin_signal="PTC10"/>
+                  <pin peripheral="CAN5" signal="can5_rx" pin_num="90" pin_signal="PTC11"/>
                </pins>
             </function>
          </functions_list>
@@ -466,9 +468,34 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
-            <dependency resourceType="Tool" resourceId="Clocks" description="外围设备工具需要 Clocks 工具，但它已被禁用。" problem_level="2" source="Peripherals">
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Can_43_FLEXCAN" description="工具链/IDE工程中未找到Can_43_FLEXCAN。工程不会被编译！" problem_level="2" source="Peripherals">
                <feature name="enabled" evaluation="equal">
-                  <data>true</data>
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.Can_43_FLEXCAN" description="工具链/IDE工程不支持Can_43_FLEXCAN版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">0.1.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.CanIf" description="工具链/IDE工程中未找到CanIf。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.CanIf" description="工具链/IDE工程不支持CanIf版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.ecum" description="工具链/IDE工程中未找到EcuM。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.ecum" description="工具链/IDE工程不支持EcuM版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
                </feature>
             </dependency>
          </dependencies>
@@ -477,10 +504,18 @@
             <file path="board/Siul2_Port_Ip_Cfg.h" update_enabled="true"/>
             <file path="board/Tspc_Port_Ip_Cfg.c" update_enabled="true"/>
             <file path="board/Tspc_Port_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CanIf_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CanIf_VS_0_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Externals.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_Ipw_VS_0_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Can_43_FLEXCAN_VS_0_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_VS_0_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/DeviceDefinition.h" update_enabled="true"/>
+            <file path="generate/include/EcuM_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_VS_0_PBcfg.h" update_enabled="true"/>
@@ -488,6 +523,9 @@
             <file path="generate/include/Eth_43_GMAC_Ipw_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Eth_43_GMAC_Ipw_VS_0_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Eth_43_GMAC_VS_0_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/FlexCAN_Ip_VS_0_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Gmac_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Gmac_Ip_Device_Registers.h" update_enabled="true"/>
             <file path="generate/include/Gmac_Ip_Features.h" update_enabled="true"/>
@@ -539,11 +577,16 @@
             <file path="generate/include/lwippools.h" update_enabled="true"/>
             <file path="generate/include/modules.h" update_enabled="true"/>
             <file path="generate/include/netifcfg.h" update_enabled="true"/>
+            <file path="generate/src/CanIf_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/CanIf_VS_0_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Can_43_FLEXCAN_Ipw_VS_0_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Can_43_FLEXCAN_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Emios_Gpt_Ip_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Eth_43_GMAC_Ipw_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Eth_43_GMAC_VS_0_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/FlexCAN_Ip_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Gmac_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Gmac_Ip_VS_0_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Gpt_Cfg.c" update_enabled="true"/>
@@ -1510,6 +1553,10 @@
                                        <setting name="Name" value="McuClockReferencePoint_1"/>
                                        <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
                                     </struct>
+                                    <struct name="2">
+                                       <setting name="Name" value="McuClockReferencePoint_2"/>
+                                       <setting name="McuClockFrequencySelect" value="FLEXCAN_PE_CLK3_7"/>
+                                    </struct>
                                  </array>
                               </struct>
                            </array>
@@ -1884,7 +1931,7 @@
                                           <setting name="Name" value="McuPeripheral_51"/>
                                           <setting name="McuPeripheralName" value="FlexCAN_5"/>
                                           <setting name="McuModeEntrySlot" value="PRTN1_COFB2_REQ70"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="52">
                                           <setting name="Name" value="McuPeripheral_52"/>
@@ -2417,6 +2464,20 @@
                                     <setting name="IsrEnabled" value="true"/>
                                     <setting name="IsrPriority" value="6"/>
                                     <setting name="IsrHandler" value="GMAC0_Common_IRQHandler"/>
+                                 </struct>
+                                 <struct name="4">
+                                    <setting name="Name" value="PlatformIsrConfig_4"/>
+                                    <setting name="IsrName" value="FlexCAN5_0_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="5"/>
+                                    <setting name="IsrHandler" value="CAN5_ORED_IRQHandler"/>
+                                 </struct>
+                                 <struct name="5">
+                                    <setting name="Name" value="PlatformIsrConfig_5"/>
+                                    <setting name="IsrName" value="FlexCAN5_1_IRQn"/>
+                                    <setting name="IsrEnabled" value="true"/>
+                                    <setting name="IsrPriority" value="5"/>
+                                    <setting name="IsrHandler" value="CAN5_ORED_0_31_MB_IRQHandler"/>
                                  </struct>
                               </array>
                               <array name="PlatformNvicEcucPartitionRef"/>
@@ -3167,6 +3228,48 @@
                                        <array name="IGFSettings"/>
                                        <array name="PortPinEcucPartitionRef"/>
                                     </struct>
+                                    <struct name="14">
+                                       <setting name="Name" value="PortPin_14"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="15"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                       <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
+                                       <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <setting name="ImcrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="IGFSettings"/>
+                                       <array name="PortPinEcucPartitionRef"/>
+                                    </struct>
+                                    <struct name="15">
+                                       <setting name="Name" value="PortPin_15"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="16"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                       <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
+                                       <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <setting name="ImcrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="IGFSettings"/>
+                                       <array name="PortPinEcucPartitionRef"/>
+                                    </struct>
                                  </array>
                               </struct>
                            </array>
@@ -3205,6 +3308,332 @@
                            <setting name="SwPatchVersion" value="0"/>
                            <setting name="VendorApiInfix" value=""/>
                            <setting name="VendorId" value="43"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Can_43_FLEXCAN" uuid="97d94ebf-73d3-4d35-b641-183d2951494b" type="Can_43_FLEXCAN" type_id="Can_43_FLEXCAN" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Can">
+                        <setting name="Name" value="Can"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="CanGeneral" quick_selection="Default">
+                           <setting name="Name" value="CanGeneral"/>
+                           <setting name="CanDevErrorDetect" value="false"/>
+                           <setting name="CanEnableUserModeSupport" value="false"/>
+                           <setting name="CanMultiPartitionSupport" value="false"/>
+                           <setting name="CanEnableSecurityEventReporting" value="false"/>
+                           <setting name="CanVersionInfoApi" value="false"/>
+                           <setting name="CanIndex" value="0"/>
+                           <array name="CanMainFunctionBusoffPeriod"/>
+                           <array name="CanMainFunctionWakeupPeriod"/>
+                           <setting name="CanMainFunctionModePeriod" value="0.001"/>
+                           <setting name="CanMultiplexedTransmission" value="false"/>
+                           <setting name="CanTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="CanTimeoutDuration" value="0.01"/>
+                           <array name="CanLPduReceiveCalloutFunction"/>
+                           <array name="CanEcucPartitionRef"/>
+                           <array name="CanOsCounterRef"/>
+                           <array name="CanApiEnableMbAbort"/>
+                           <array name="CanSetBaudrateApi"/>
+                           <setting name="CanEnableDualClockMode" value="false"/>
+                           <array name="CanListenOnlyModeApi"/>
+                           <setting name="CanGlobalTimeSupport" value="false"/>
+                           <array name="CanTimeStamp"/>
+                           <array name="CanMainFunctionRWPeriods"/>
+                        </struct>
+                        <struct name="CanConfigSet">
+                           <setting name="Name" value="CanConfigSet"/>
+                           <array name="CanController">
+                              <struct name="0">
+                                 <setting name="Name" value="CanController_0"/>
+                                 <setting name="CanHwChannel" value="FLEXCAN_5"/>
+                                 <setting name="CanControllerActivation" value="true"/>
+                                 <setting name="CanControllerBaseAddress" value="0"/>
+                                 <setting name="CanControllerId" value="0"/>
+                                 <setting name="CanRxProcessing" value="INTERRUPT"/>
+                                 <setting name="CanTxProcessing" value="INTERRUPT"/>
+                                 <setting name="CanBusoffProcessing" value="INTERRUPT"/>
+                                 <setting name="CanWakeupProcessing" value="INTERRUPT"/>
+                                 <setting name="CanLoopBackMode" value="false"/>
+                                 <setting name="CanAutoBusOffRecovery" value="false"/>
+                                 <setting name="CanTrippleSamplingEnable" value="false"/>
+                                 <setting name="CanControllerPrExcEn" value="false"/>
+                                 <setting name="CanControllerEdgeFilter" value="false"/>
+                                 <setting name="CanControllerFdISO" value="true"/>
+                                 <setting name="CanLowestBufferTransmittedFirst" value="false"/>
+                                 <setting name="CanControllerDefaultBaudrate" value="/Can_43_FLEXCAN/Can/CanConfigSet/CanController_0/CanControllerBaudrateConfig_0"/>
+                                 <array name="CanControllerEcucPartitionRef"/>
+                                 <setting name="CanCpuClockRef" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_2"/>
+                                 <setting name="CanCpuClockRefAlternate" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <array name="CanControllerBaudrateConfig">
+                                    <struct name="0">
+                                       <setting name="Name" value="CanControllerBaudrateConfig_0"/>
+                                       <setting name="CanBaudrateTypeSuport" value="NORMAL_CBT"/>
+                                       <setting name="CanAdvancedSetting" value="true"/>
+                                       <setting name="CanBusLength" value="40"/>
+                                       <setting name="CanPropDelayTranceiver" value="150"/>
+                                       <setting name="CanTxArbitrationStartDelay" value="12"/>
+                                       <setting name="CanControllerPrescaller" value="3"/>
+                                       <setting name="CanControllerPrescallerAlternate" value="10"/>
+                                       <setting name="CanControllerBaudRateConfigID" value="0"/>
+                                       <setting name="CanControllerBaudRate" value="500"/>
+                                       <setting name="CanControllerSyncSeg" value="1"/>
+                                       <setting name="CanControllerPropSeg" value="5"/>
+                                       <setting name="CanControllerSeg1" value="5"/>
+                                       <setting name="CanControllerSeg2" value="6"/>
+                                       <setting name="CanControllerSyncJumpWidth" value="1"/>
+                                       <array name="CanControllerFdBaudrateConfig"/>
+                                    </struct>
+                                 </array>
+                                 <array name="CanRamBlock"/>
+                                 <array name="CanRxFiFo"/>
+                                 <array name="CanControllerTimeStamp"/>
+                              </struct>
+                           </array>
+                           <array name="CanHardwareObject">
+                              <struct name="0">
+                                 <setting name="Name" value="Can5_Rx_A"/>
+                                 <array name="CanFdPaddingValue"/>
+                                 <setting name="CanHandleType" value="BASIC"/>
+                                 <setting name="CanIdType" value="STANDARD"/>
+                                 <setting name="CanObjectId" value="0"/>
+                                 <setting name="CanObjectType" value="RECEIVE"/>
+                                 <array name="CanObjectPayloadLength"/>
+                                 <array name="CanHardwareObjectUsesPolling"/>
+                                 <array name="CanTriggerTransmitEnable"/>
+                                 <setting name="CanControllerRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/CanController_0"/>
+                                 <array name="CanMainFunctionRWPeriodRef"/>
+                                 <array name="CanHwObjectUsesBlock"/>
+                                 <setting name="CanHwObjectCount" value="1"/>
+                                 <array name="CanHwFilter">
+                                    <struct name="0">
+                                       <setting name="Name" value="Can_aHwFilter_Object_0"/>
+                                       <setting name="CanHwFilterCode" value="0x281"/>
+                                       <setting name="CanHwFilterMask" value="0x7FF"/>
+                                       <setting name="CanHwFilterIDE" value="false"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="Name" value="Can5_Rx_B"/>
+                                 <array name="CanFdPaddingValue"/>
+                                 <setting name="CanHandleType" value="BASIC"/>
+                                 <setting name="CanIdType" value="STANDARD"/>
+                                 <setting name="CanObjectId" value="1"/>
+                                 <setting name="CanObjectType" value="RECEIVE"/>
+                                 <array name="CanObjectPayloadLength"/>
+                                 <array name="CanHardwareObjectUsesPolling"/>
+                                 <array name="CanTriggerTransmitEnable"/>
+                                 <setting name="CanControllerRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/CanController_0"/>
+                                 <array name="CanMainFunctionRWPeriodRef"/>
+                                 <array name="CanHwObjectUsesBlock"/>
+                                 <setting name="CanHwObjectCount" value="1"/>
+                                 <array name="CanHwFilter">
+                                    <struct name="0">
+                                       <setting name="Name" value="Can_aHwFilter_Object_0"/>
+                                       <setting name="CanHwFilterCode" value="0x282"/>
+                                       <setting name="CanHwFilterMask" value="0x7FF"/>
+                                       <setting name="CanHwFilterIDE" value="false"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                              <struct name="2">
+                                 <setting name="Name" value="Can5_Tx"/>
+                                 <array name="CanFdPaddingValue"/>
+                                 <setting name="CanHandleType" value="BASIC"/>
+                                 <setting name="CanIdType" value="STANDARD"/>
+                                 <setting name="CanObjectId" value="2"/>
+                                 <setting name="CanObjectType" value="TRANSMIT"/>
+                                 <array name="CanObjectPayloadLength"/>
+                                 <array name="CanHardwareObjectUsesPolling"/>
+                                 <array name="CanTriggerTransmitEnable"/>
+                                 <setting name="CanControllerRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/CanController_0"/>
+                                 <array name="CanMainFunctionRWPeriodRef"/>
+                                 <array name="CanHwObjectUsesBlock"/>
+                                 <setting name="CanHwObjectCount" value="1"/>
+                                 <array name="CanHwFilter"/>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ModuleId" value="80"/>
+                           <setting name="VendorId" value="43"/>
+                           <setting name="VendorApiInfix" value="FLEXCAN"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="CanIf" uuid="63b2ad7d-5f2f-40da-9e4c-08e47d9232f0" type="CanIf" type_id="CanIf" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="CanIf">
+                        <setting name="Name" value="CanIf"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-LINK-TIME"/>
+                        </struct>
+                        <struct name="CanIfPublicCfg">
+                           <setting name="Name" value="CanIfPublicCfg"/>
+                           <setting name="CanIfDevErrorDetect" value="false"/>
+                           <setting name="CanIfWakeupSupport" value="true"/>
+                           <array name="CanIfPublicCddHeaderFile">
+                              <setting name="0" value="auv_can"/>
+                           </array>
+                        </struct>
+                        <array name="CanIfCtrlDrvCfg">
+                           <struct name="0">
+                              <setting name="Name" value="CanIfCtrlDrvCfg_0"/>
+                              <setting name="CanIfCtrlDrvNameRef" value="/Can_43_FLEXCAN/Can/CanGeneral"/>
+                              <array name="CanIfCtrlCfg">
+                                 <struct name="0">
+                                    <setting name="Name" value="CanIfCtrlCfg_0"/>
+                                    <setting name="CanIfCtrlId" value="0"/>
+                                    <setting name="CanIfCtrlCanCtrlRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/CanController_0"/>
+                                 </struct>
+                              </array>
+                           </struct>
+                        </array>
+                        <struct name="CanIfInitCfg">
+                           <setting name="Name" value="CanIfInitCfg"/>
+                           <array name="CanIfMaxRxPduCfg">
+                              <setting name="0" value="2"/>
+                           </array>
+                           <array name="CanIfMaxTxPduCfg">
+                              <setting name="0" value="2"/>
+                           </array>
+                           <array name="CanIfTxPduCfg">
+                              <struct name="0">
+                                 <setting name="Name" value="Can5_TxPdu_A"/>
+                                 <array name="CanIfTxPduCanId">
+                                    <setting name="0" value="0x301"/>
+                                 </array>
+                                 <array name="CanIfTxPduCanIdType">
+                                    <setting name="0" value="STANDARD_CAN"/>
+                                 </array>
+                                 <setting name="CanIfTxPduId" value="0"/>
+                                 <array name="CanIfTxPduUserTxConfirmationName"/>
+                                 <array name="CanIfTxPduUserTxConfirmationUL"/>
+                                 <setting name="CanIfTxPduBufferRef" value="/CanIf/CanIf/CanIfInitCfg/Can5_TxBuffer"/>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="Name" value="Can5_TxPdu_B"/>
+                                 <array name="CanIfTxPduCanId">
+                                    <setting name="0" value="0X302"/>
+                                 </array>
+                                 <array name="CanIfTxPduCanIdType">
+                                    <setting name="0" value="STANDARD_CAN"/>
+                                 </array>
+                                 <setting name="CanIfTxPduId" value="1"/>
+                                 <array name="CanIfTxPduUserTxConfirmationName"/>
+                                 <array name="CanIfTxPduUserTxConfirmationUL"/>
+                                 <setting name="CanIfTxPduBufferRef" value="/CanIf/CanIf/CanIfInitCfg/Can5_TxBuffer"/>
+                              </struct>
+                           </array>
+                           <array name="CanIfRxPduCfg">
+                              <struct name="0">
+                                 <setting name="Name" value="Can5_Rx_A"/>
+                                 <setting name="CanIfRxPduId" value="0"/>
+                                 <array name="CanIfRxPduDataLengthCheck"/>
+                                 <array name="CanIfRxPduDataLength"/>
+                                 <array name="CanIfRxPduUserRxIndicationName">
+                                    <setting name="0" value="AuvCan_RxIndication"/>
+                                 </array>
+                                 <array name="CanIfRxPduUserRxIndicationUL">
+                                    <setting name="0" value="CDD"/>
+                                 </array>
+                                 <setting name="CanIfRxPduHrhIdRef" value="/CanIf/CanIf/CanIfInitCfg/CanIfInitHohCfg_0/Can5_Rx_A"/>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="Name" value="Can5_RxPdu_B"/>
+                                 <setting name="CanIfRxPduId" value="1"/>
+                                 <array name="CanIfRxPduDataLengthCheck"/>
+                                 <array name="CanIfRxPduDataLength"/>
+                                 <array name="CanIfRxPduUserRxIndicationName">
+                                    <setting name="0" value="AuvCan_RxIndication"/>
+                                 </array>
+                                 <array name="CanIfRxPduUserRxIndicationUL">
+                                    <setting name="0" value="CDD"/>
+                                 </array>
+                                 <setting name="CanIfRxPduHrhIdRef" value="/CanIf/CanIf/CanIfInitCfg/CanIfInitHohCfg_0/Can5_Rx_B"/>
+                              </struct>
+                           </array>
+                           <array name="CanIfBufferCfg">
+                              <struct name="0">
+                                 <setting name="Name" value="Can5_TxBuffer"/>
+                                 <setting name="CanIfBufferHthRef" value="/CanIf/CanIf/CanIfInitCfg/CanIfInitHohCfg_0/Can5_Tx"/>
+                              </struct>
+                           </array>
+                           <array name="CanIfInitHohCfg">
+                              <struct name="0">
+                                 <setting name="Name" value="CanIfInitHohCfg_0"/>
+                                 <array name="CanIfHthCfg">
+                                    <struct name="0">
+                                       <setting name="Name" value="Can5_Tx"/>
+                                       <setting name="CanIfHthCanCtrlIdRef" value="/CanIf/CanIf/CanIfCtrlDrvCfg_0/CanIfCtrlCfg_0"/>
+                                       <setting name="CanIfHthIdSymRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/Can5_Tx"/>
+                                    </struct>
+                                 </array>
+                                 <array name="CanIfHrhCfg">
+                                    <struct name="0">
+                                       <setting name="Name" value="Can5_Rx_A"/>
+                                       <setting name="CanIfHrhCanCtrlIdRef" value="/CanIf/CanIf/CanIfCtrlDrvCfg_0/CanIfCtrlCfg_0"/>
+                                       <setting name="CanIfHrhIdSymRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/Can5_Rx_A"/>
+                                    </struct>
+                                    <struct name="1">
+                                       <setting name="Name" value="Can5_Rx_B"/>
+                                       <setting name="CanIfHrhCanCtrlIdRef" value="/CanIf/CanIf/CanIfCtrlDrvCfg_0/CanIfCtrlCfg_0"/>
+                                       <setting name="CanIfHrhIdSymRef" value="/Can_43_FLEXCAN/Can/CanConfigSet/Can5_Rx_B"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="CanIfDispatchCfg" quick_selection="Default">
+                           <setting name="Name" value="CanIfDispatchCfg"/>
+                           <array name="CanIfDispatchUserCtrlBusOffName"/>
+                           <setting name="CanIfDispatchUserCtrlBusOffUL" value="CDD"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="EcuM" uuid="b7832691-917d-4fbc-9c9d-8fec4344b21c" type="EcuM" type_id="EcuM" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="EcuM">
+                        <setting name="Name" value="EcuM"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="EcuMConfiguration">
+                           <setting name="Name" value="EcuMConfiguration"/>
+                           <struct name="EcuMCommonConfiguration">
+                              <setting name="Name" value="EcuMCommonConfiguration"/>
+                              <array name="EcuMSleepMode">
+                                 <struct name="0">
+                                    <setting name="Name" value="EcuMSleepMode_0"/>
+                                    <setting name="EcuMSleepModeId" value="0"/>
+                                    <setting name="EcuMSleepModeSuspend" value="false"/>
+                                    <setting name="EcuMSleepModeMcuModeRef" value="/Mcu/Mcu/McuModuleConfiguration/McuModeSettingConf_0"/>
+                                    <array name="EcuMWakeupSourceMask">
+                                       <setting name="0" value="/EcuM/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource_0"/>
+                                    </array>
+                                 </struct>
+                              </array>
+                              <array name="EcuMWakeupSource">
+                                 <struct name="0">
+                                    <setting name="Name" value="EcuMWakeupSource_0"/>
+                                    <array name="EcuMCheckWakeupTimeout"/>
+                                    <array name="EcuMValidationTimeout"/>
+                                    <setting name="EcuMWakeupSourceId" value="0"/>
+                                    <setting name="EcuMWakeupSourcePolling" value="false"/>
+                                    <array name="EcuMResetReasonRef"/>
+                                 </struct>
+                              </array>
+                           </struct>
                         </struct>
                      </config_set>
                   </instance>

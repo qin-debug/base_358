@@ -2927,16 +2927,18 @@ extern "C" {
 #define PortConf_PortPin_PortPin_11 11
 #define PortConf_PortPin_PortPin_12 12
 #define PortConf_PortPin_PortPin_13 13
+#define PortConf_PortPin_PortPin_14 14
+#define PortConf_PortPin_PortPin_15 15
 
 /**
 * @brief The maximum number of configured pins
 */
-#define PORT_MAX_CONFIGURED_PADS_U16   ((uint16)14)
+#define PORT_MAX_CONFIGURED_PADS_U16   ((uint16)16)
 
 /**
 * @brief Number of UnUsed pin array
 */
-#define PORT_MAX_UNUSED_PADS_U16    (135U)
+#define PORT_MAX_UNUSED_PADS_U16    (133U)
 /**
 * @brief Port driver Pre-Compile configuration switch
 */

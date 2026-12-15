@@ -72,10 +72,12 @@ static const IntCtrl_Ip_IrqConfigType aIrqConfiguration[] = {
     {GMAC0_CH_0_TX_IRQn, (boolean)TRUE, 7U, &GMAC0_CH0_TX_IRQHandler},
     {GMAC0_CH_0_RX_IRQn, (boolean)TRUE, 8U, &GMAC0_CH0_RX_IRQHandler},
     {GMAC0_COMM_IRQn, (boolean)TRUE, 6U, &GMAC0_Common_IRQHandler},
+    {FlexCAN5_0_IRQn, (boolean)TRUE, 5U, &CAN5_ORED_IRQHandler},
+    {FlexCAN5_1_IRQn, (boolean)TRUE, 5U, &CAN5_ORED_0_31_MB_IRQHandler},
 };
 /* Configuration structure for interrupt controller */
 const IntCtrl_Ip_CtrlConfigType intCtrlConfig = {
-    4U,
+    6U,
     aIrqConfiguration
 };
 #define PLATFORM_STOP_SEC_CONFIG_DATA_UNSPECIFIED

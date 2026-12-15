@@ -1,6 +1,9 @@
 #include "auv_udp.h"
 #include "lwip/udp.h"
 #include "protocol.h"
+#include "auv_can.h"
+
+static volatile Std_ReturnType auv_udp_can_query_status = E_NOT_OK;
 static volatile u32_t auv_udp_rx_count = 0U;
 #define AUV_HEADER_SIZE  7U
 #define AUV_RX_BUFFER_SIZE  2048U
@@ -92,6 +95,12 @@ static void AuvUdp_Receive(void *arg, struct udp_pcb *pcb,
    if (request.msg_type != AUV_MSG_REQUEST)
    {
        return;
+   }
+   if ((request.device_type == AUV_DEVICE_THRUSTER) &&
+       (request.command == AUV_THRUSTER_GET_SPEED) &&
+       (request.data_len == 0U))
+   {
+       auv_udp_can_query_status = AuvCan_QuerySpeed(request.device_id);
    }
    auv_udp_last_device_id = request.device_id;
    auv_udp_last_command = request.command;

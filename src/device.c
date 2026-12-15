@@ -32,7 +32,12 @@
 #include "rtl8211.h"
 #ifndef USING_OS_FREERTOS
 #include "Gpt.h"
+
+#include "auv_can.h"
+
 #endif
+volatile Std_ReturnType auv_can_init_status = E_NOT_OK;
+
 
 void device_init(void)
 {
@@ -77,4 +82,7 @@ void device_init(void)
     /* Initialize and enable the GMAC module */
     Eth_43_GMAC_Init(NULL_PTR);
     rtl8211_config_status = Rtl8211_ConfigureFromMac();
+    /* 初始化并启动 CAN5 */
+    auv_can_init_status = AuvCan_Init();
+
 }
