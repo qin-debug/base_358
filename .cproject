@@ -38,6 +38,7 @@
 									<listOptionValue builtIn="false" value="../RTD/include"/>
 									<listOptionValue builtIn="false" value="D:/NXP/S32DS.3.6.12/S32DS/software/PlatformSDK_S32K3/RTD/CanIf_TS_T40D34M70I1R0/include"/>
 									<listOptionValue builtIn="false" value="&quot;D:\NXP\S32DS.3.6.12\S32DS\software\PlatformSDK_S32K3\RTD\EcuM_TS_T40D34M70I1R0\include&quot;"/>
+									<listOptionValue builtIn="false" value="D:/NXP/S32DS.3.6.12/S32DS/software/PlatformSDK_S32K3/RTD/BaseNXP_TS_T40D34M70I1R0/include"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/config}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/include}&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${workspace_loc:/${ProjName}/EthIf/src}&quot;"/>
@@ -164,6 +165,7 @@
 									<listOptionValue builtIn="false" value="&quot;${PLATFORM_PLATFORMSDK_S32K3}/include&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${BASE_PLATFORMSDK_S32K3}/include&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${BASE_PLATFORMSDK_S32K3}/header&quot;"/>
+									<listOptionValue builtIn="false" value="&quot;D:\NXP\S32DS.3.6.12\S32DS\software\PlatformSDK_S32K3\RTD\BaseNXP_TS_T40D34M70I1R0\header&quot;"/>
 									<listOptionValue builtIn="false" value="../include"/>
 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/generate/include&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/RTD/include&quot;"/>

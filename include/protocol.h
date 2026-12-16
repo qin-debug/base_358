@@ -18,14 +18,23 @@
 #define AUV_THRUSTER_SET_SPEED 0x01  /* 设置转速 */
 #define AUV_THRUSTER_GET_SPEED 0x02  /* 查询转速 */
 #define AUV_THRUSTER_STOP      0x03  /* 停止 */
+
 /* 应答结果码 */
 #define AUV_RESULT_OK              0x00  /* 成功 */
 #define AUV_RESULT_UNSUPPORTED_CMD 0x01  /* 不支持的命令 */
 #define AUV_RESULT_INVALID_PARAM   0x02  /* 参数错误 */
 #define AUV_RESULT_CAN_SEND_FAILED 0x03  /* CAN 发送失败 */
 #define AUV_RESULT_DEVICE_TIMEOUT  0x04  /* 等待设备反馈超时 */
+
 /* 固定字段长度，不包含 DATA，单位：字节 */
 #define AUV_FRAME_FIXED_SIZE 7
+
+/* 原始 CAN 数据上报，自定义应用协议命令 */
+#define AUV_THRUSTER_CAN_RAW  0x80U
+
+/* 设置 TC 控制百分比 */
+#define AUV_THRUSTER_SET_CONTROL  0x04U
+
 /* 一条协议消息在程序中的表示 */
 typedef struct {
     uint8_t msg_type;       /* 消息类型 */

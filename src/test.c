@@ -152,6 +152,8 @@
 #include "lwipcfg.h"
 #include "auv_udp.h"
 /* applications includes */
+#include "thruster.h"
+
 
 #if LWIP_HTTPD_APP
 #if LWIP_HTTPD_APP_NETCONN
@@ -511,6 +513,7 @@ static void mainLoopTask(void* pvParameters)
     sys_check_timeouts();
     EthIf_MainFunctionTx();
     EthIf_MainFunctionRx();
+    Thruster_Process();
 #else /* NO_SYS */
   sys_msleep(5000);
 
