@@ -14,8 +14,7 @@ static volatile u16_t auv_udp_saved_length = 0U;
 static u8_t auv_udp_last_data[AUV_RX_BUFFER_SIZE];
 
 static volatile u32_t auv_udp_request_count = 0U;
-static volatile err_t auv_udp_ack_status = ERR_INPROGRESS;
-static volatile err_t auv_udp_pc_ack_status = ERR_INPROGRESS;
+
 
 static volatile u8_t auv_udp_last_device_id = 0U;
 static volatile u8_t auv_udp_last_command = 0U;
@@ -101,50 +100,19 @@ err_t AuvUdp_ReportCan(u8_t device_id,
 
 }
 
-static err_t AuvUdp_SendAck(struct udp_pcb *pcb,
-                            const ip_addr_t *peer_ip,
-                            u16_t peer_port,
-                            const auv_message_t *request)
-{
-	uint8_t result_code = AUV_RESULT_OK;
-	uint8_t frame[AUV_FRAME_FIXED_SIZE + 1U];
 
-	auv_message_t response = {
-	    .msg_type    = AUV_MSG_RESPONSE,
-	    .device_type = request->device_type,
-	    .device_id   = request->device_id,
-	    .command     = request->command,
-	    .data_len    = 1U,
-	    .data        = &result_code
-	};
-	int frame_len = auv_protocol_pack(&response, frame, sizeof(frame));
-	if (frame_len < 0)
-	{
-	    return ERR_VAL;
-	}
-	struct pbuf *reply = pbuf_alloc(PBUF_TRANSPORT, (u16_t)frame_len, PBUF_RAM);
-	if (reply == NULL)
-	{
-	    return ERR_MEM;
-	}
-	err_t status = pbuf_take(reply, frame, (u16_t)frame_len);
-	if (status == ERR_OK)
-	{
-	    status = udp_sendto(pcb, reply, peer_ip, peer_port);
-	}
-	pbuf_free(reply);
-	return status;
-
-}
 
 static void AuvUdp_Receive(void *arg, struct udp_pcb *pcb,
                            struct pbuf *packet, const ip_addr_t *sender_ip,
                            u16_t sender_port)
 {
     u16_t copy_length = packet->tot_len;
-    ip_addr_t peer_ip = *sender_ip;
+
 
     (void)arg;
+    (void)pcb;
+    (void)sender_ip;
+    (void)sender_port;
     /* 记录整个 UDP 数据报的长度 */
     auv_udp_last_length = packet->tot_len;
 
@@ -206,21 +174,15 @@ static void AuvUdp_Receive(void *arg, struct udp_pcb *pcb,
 
        auv_udp_can_control_status =
            AuvCan_SetControl(request.device_id, control_percent);
+
+       auv_udp_control_count++;
    }
-   auv_udp_control_count++;
+
    auv_udp_last_device_id = request.device_id;
    auv_udp_last_command = request.command;
    auv_udp_request_count++;
 
-   auv_udp_ack_status = AuvUdp_SendAck(pcb, &peer_ip, sender_port, &request);
 
-   ip_addr_t pc_ip;
-   IP_ADDR4(&pc_ip,
-            AUV_PC_IP_A, AUV_PC_IP_B,
-            AUV_PC_IP_C, AUV_PC_IP_D);
-
-   auv_udp_pc_ack_status = AuvUdp_SendAck(
-       pcb, &pc_ip, AUV_PC_PORT, &request);
 }
 
 err_t AuvUdp_Init(void)

@@ -164,8 +164,8 @@ const Flexcan_Ip_ConfigType Flexcan_aCtrlConfigPB_VS_0[1U]=
             (uint8)6U, /* Prop Seg */
             (uint8)3U, /* Phase Seg 1 */
             (uint8)3U, /* Phase Seg 2 */
-            (uint16)2U, /* Prescaller */
-            (uint8)3U /* Resync Jump Width */
+            (uint16)1U, /* Prescaller */
+            (uint8)0U /* Resync Jump Width */
         },
         /* Values for CBT baudrate .bitrate_cbt */
         {

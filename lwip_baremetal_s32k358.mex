@@ -221,13 +221,13 @@
                   <clock_output id="FLEXCAN0_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCAN1_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCAN2_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN3_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN4_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN5_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN6_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCAN7_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN3_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN4_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN5_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN6_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN7_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXCANA_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
-                  <clock_output id="FLEXCANB_CLK.outFreq" value="24 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCANB_CLK.outFreq" value="16 MHz" locked="false" accuracy=""/>
                   <clock_output id="FLEXIO0_CLK.outFreq" value="160 MHz" locked="false" accuracy=""/>
                   <clock_output id="FXOSCOUT.outFreq" value="16 MHz" locked="false" accuracy=""/>
                   <clock_output id="GMAC0_CLK.outFreq" value="80 MHz" locked="false" accuracy=""/>
@@ -332,7 +332,8 @@
                   <setting id="MC_CGM_MUX_6_DE0" value="Enabled" locked="false"/>
                   <setting id="MC_CGM_MUX_6_DIV0.scale" value="2" locked="true"/>
                   <setting id="MODULE_CLOCKS.MC_CGM_AUX3_DIV0.scale" value="2" locked="true"/>
-                  <setting id="MODULE_CLOCKS.MC_CGM_AUX4_DIV0.scale" value="2" locked="true"/>
+                  <setting id="MODULE_CLOCKS.MC_CGM_AUX4_DIV0.scale" value="1" locked="true"/>
+                  <setting id="MODULE_CLOCKS.MC_CGM_AUX4_MUX.sel" value="FXOSC_CLK.FXOSCOUT" locked="false"/>
                   <setting id="MODULE_CLOCKS.MC_CGM_AUX7_DIV0.scale" value="2" locked="true"/>
                   <setting id="MODULE_CLOCKS.MC_CGM_AUX7_MUX.sel" value="PLLAUX_PHI0" locked="false"/>
                   <setting id="MODULE_CLOCKS.MC_CGM_AUX8_DIV0.scale" value="1" locked="true"/>
@@ -496,6 +497,11 @@
             <dependency resourceType="SWComponent" resourceId="platform.driver.ecum" description="工具链/IDE工程不支持EcuM版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
                <feature name="version" evaluation="equivalent">
                   <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="Tool" resourceId="Clocks" description="外围设备工具需要 Clocks 工具，但它已被禁用。" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data>true</data>
                </feature>
             </dependency>
          </dependencies>
@@ -1407,10 +1413,10 @@
                                        <setting name="McuClkMux3_Source" value="FIRC_CLK"/>
                                        <setting name="McuClkMux3Div0_En" value="true"/>
                                     </struct>
-                                    <struct name="McuCgm0ClockMux4" quick_selection="Default">
+                                    <struct name="McuCgm0ClockMux4">
                                        <setting name="Name" value="McuCgm0ClockMux4"/>
                                        <setting name="McuClockMuxUnderMcuControl" value="true"/>
-                                       <setting name="McuClkMux4_Source" value="FIRC_CLK"/>
+                                       <setting name="McuClkMux4_Source" value="FXOSC_CLK"/>
                                        <setting name="McuClkMux4Div0_En" value="true"/>
                                     </struct>
                                     <struct name="McuCgm0ClockMux5" quick_selection="Default">
@@ -3371,18 +3377,18 @@
                                     <struct name="0">
                                        <setting name="Name" value="CanControllerBaudrateConfig_0"/>
                                        <setting name="CanBaudrateTypeSuport" value="NORMAL_CBT"/>
-                                       <setting name="CanAdvancedSetting" value="true"/>
+                                       <setting name="CanAdvancedSetting" value="false"/>
                                        <setting name="CanBusLength" value="40"/>
                                        <setting name="CanPropDelayTranceiver" value="150"/>
                                        <setting name="CanTxArbitrationStartDelay" value="12"/>
-                                       <setting name="CanControllerPrescaller" value="3"/>
+                                       <setting name="CanControllerPrescaller" value="2"/>
                                        <setting name="CanControllerPrescallerAlternate" value="10"/>
                                        <setting name="CanControllerBaudRateConfigID" value="0"/>
                                        <setting name="CanControllerBaudRate" value="500"/>
                                        <setting name="CanControllerSyncSeg" value="1"/>
-                                       <setting name="CanControllerPropSeg" value="5"/>
-                                       <setting name="CanControllerSeg1" value="5"/>
-                                       <setting name="CanControllerSeg2" value="6"/>
+                                       <setting name="CanControllerPropSeg" value="7"/>
+                                       <setting name="CanControllerSeg1" value="4"/>
+                                       <setting name="CanControllerSeg2" value="4"/>
                                        <setting name="CanControllerSyncJumpWidth" value="1"/>
                                        <array name="CanControllerFdBaudrateConfig"/>
                                     </struct>

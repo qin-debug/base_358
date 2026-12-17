@@ -369,12 +369,12 @@ static const Can_43_FLEXCAN_BaudrateConfigType Can_aBaudrateConfig_Ctrl0[1U]=
             (uint8)3U,
             (uint8)3U,
             /* BaudratePrescaler -Can_u16Prescaler  */
-            (uint16)2U,
+            (uint16)1U,
         #if (CAN_43_FLEXCAN_DUAL_CLOCK_MODE == STD_ON)
             /* Alternative Baudrate Prescaler  Can_u16PrescalerAlternate*/
             (uint16)9U,
         #endif
-            (uint8)3U
+            (uint8)0U
         },
         /* Data bit rate - Can_TimeSegmentType Can_DataBitRate */
         {

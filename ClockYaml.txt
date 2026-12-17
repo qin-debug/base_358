@@ -65,13 +65,13 @@ outputs:
 - {id: FLEXCAN0_CLK.outFreq, value: 24 MHz}
 - {id: FLEXCAN1_CLK.outFreq, value: 24 MHz}
 - {id: FLEXCAN2_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCAN3_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCAN4_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCAN5_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCAN6_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCAN7_CLK.outFreq, value: 24 MHz}
+- {id: FLEXCAN3_CLK.outFreq, value: 16 MHz}
+- {id: FLEXCAN4_CLK.outFreq, value: 16 MHz}
+- {id: FLEXCAN5_CLK.outFreq, value: 16 MHz}
+- {id: FLEXCAN6_CLK.outFreq, value: 16 MHz}
+- {id: FLEXCAN7_CLK.outFreq, value: 16 MHz}
 - {id: FLEXCANA_CLK.outFreq, value: 24 MHz}
-- {id: FLEXCANB_CLK.outFreq, value: 24 MHz}
+- {id: FLEXCANB_CLK.outFreq, value: 16 MHz}
 - {id: FLEXIO0_CLK.outFreq, value: 160 MHz}
 - {id: FXOSCOUT.outFreq, value: 16 MHz}
 - {id: GMAC0_CLK.outFreq, value: 80 MHz}
@@ -175,7 +175,8 @@ settings:
 - {id: MC_CGM_MUX_6_DE0, value: Enabled}
 - {id: MC_CGM_MUX_6_DIV0.scale, value: '2', locked: true}
 - {id: MODULE_CLOCKS.MC_CGM_AUX3_DIV0.scale, value: '2', locked: true}
-- {id: MODULE_CLOCKS.MC_CGM_AUX4_DIV0.scale, value: '2', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_AUX4_DIV0.scale, value: '1', locked: true}
+- {id: MODULE_CLOCKS.MC_CGM_AUX4_MUX.sel, value: FXOSC_CLK.FXOSCOUT}
 - {id: MODULE_CLOCKS.MC_CGM_AUX7_DIV0.scale, value: '2', locked: true}
 - {id: MODULE_CLOCKS.MC_CGM_AUX7_MUX.sel, value: PLLAUX_PHI0}
 - {id: MODULE_CLOCKS.MC_CGM_AUX8_DIV0.scale, value: '1', locked: true}
