@@ -1,0 +1,333 @@
+[
+  {
+    "capture": "4字节_external",
+    "edges": 36,
+    "attempts": 1,
+    "bit_us": 2.001398601398601,
+    "kbps": 499.6505939902167,
+    "patterns": [
+      [
+        "(4, '51 56 00 00', True, '101111111111111111', None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 5321597,
+        "start_us": 266079.85000000003,
+        "id": "0x301",
+        "error": null,
+        "dlc": 4,
+        "data": "51 56 00 00",
+        "crc": "0x5dff",
+        "crc_expected": "0x5dff",
+        "crc_ok": true,
+        "stuff_count": 5,
+        "tail": "101111111111111111",
+        "crc_end_raw_bit": 71,
+        "four_bit_us": 8.049999999999999
+      }
+    ]
+  },
+  {
+    "capture": "4字节_internal",
+    "edges": 134,
+    "attempts": 4,
+    "bit_us": 1.9500974658869394,
+    "kbps": 512.7948820471812,
+    "patterns": [
+      [
+        "(None, None, None, None, 'stuff error raw bit 58')",
+        1
+      ],
+      [
+        "(4, '51 56 00 00', True, '110000001111111111', None)",
+        1
+      ],
+      [
+        "(4, '51 56 00 00', True, '111111111111111111', None)",
+        1
+      ],
+      [
+        "(4, '51 56 00 00', True, '101111111111111111', None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 1000002,
+        "start_us": 50000.1,
+        "id": "0x301",
+        "error": "stuff error raw bit 58",
+        "four_bit_us": 7.85
+      },
+      {
+        "start_sample": 1002850,
+        "start_us": 50142.5,
+        "id": "0x301",
+        "error": null,
+        "dlc": 4,
+        "data": "51 56 00 00",
+        "crc": "0x5dff",
+        "crc_expected": "0x5dff",
+        "crc_ok": true,
+        "stuff_count": 5,
+        "tail": "110000001111111111",
+        "crc_end_raw_bit": 71,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 1006672,
+        "start_us": 50333.6,
+        "id": "0x301",
+        "error": null,
+        "dlc": 4,
+        "data": "51 56 00 00",
+        "crc": "0x5dff",
+        "crc_expected": "0x5dff",
+        "crc_ok": true,
+        "stuff_count": 5,
+        "tail": "111111111111111111",
+        "crc_end_raw_bit": 71,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 1010494,
+        "start_us": 50524.7,
+        "id": "0x301",
+        "error": null,
+        "dlc": 4,
+        "data": "51 56 00 00",
+        "crc": "0x5dff",
+        "crc_expected": "0x5dff",
+        "crc_ok": true,
+        "stuff_count": 5,
+        "tail": "101111111111111111",
+        "crc_end_raw_bit": 71,
+        "four_bit_us": 7.8
+      }
+    ]
+  },
+  {
+    "capture": "5字节_external",
+    "edges": 44,
+    "attempts": 1,
+    "bit_us": 1.9996894409937889,
+    "kbps": 500.07765180928715,
+    "patterns": [
+      [
+        "(5, '51 56 00 00 00', True, '101111111111111111', None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 3244427,
+        "start_us": 162221.34999999998,
+        "id": "0x301",
+        "error": null,
+        "dlc": 5,
+        "data": "51 56 00 00 00",
+        "crc": "0x4ab3",
+        "crc_expected": "0x4ab3",
+        "crc_ok": true,
+        "stuff_count": 6,
+        "tail": "101111111111111111",
+        "crc_end_raw_bit": 80,
+        "four_bit_us": 8.0
+      }
+    ]
+  },
+  {
+    "capture": "5字节_internal",
+    "edges": 90668,
+    "attempts": 2158,
+    "bit_us": 1.9500743286055466,
+    "kbps": 512.8009662662844,
+    "patterns": [
+      [
+        "(5, '51 56 00 00 00', True, '110000001111111111', None)",
+        16
+      ],
+      [
+        "(5, '51 56 00 00 00', True, '111111111111111111', None)",
+        2141
+      ],
+      [
+        "(5, '51 56 00 00 00', True, '11111', None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 1000005,
+        "start_us": 50000.25,
+        "id": "0x301",
+        "error": null,
+        "dlc": 5,
+        "data": "51 56 00 00 00",
+        "crc": "0x4ab3",
+        "crc_expected": "0x4ab3",
+        "crc_ok": true,
+        "stuff_count": 6,
+        "tail": "110000001111111111",
+        "crc_end_raw_bit": 80,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 1003866,
+        "start_us": 50193.3,
+        "id": "0x301",
+        "error": null,
+        "dlc": 5,
+        "data": "51 56 00 00 00",
+        "crc": "0x4ab3",
+        "crc_expected": "0x4ab3",
+        "crc_ok": true,
+        "stuff_count": 6,
+        "tail": "110000001111111111",
+        "crc_end_raw_bit": 80,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 1007726,
+        "start_us": 50386.3,
+        "id": "0x301",
+        "error": null,
+        "dlc": 5,
+        "data": "51 56 00 00 00",
+        "crc": "0x4ab3",
+        "crc_expected": "0x4ab3",
+        "crc_ok": true,
+        "stuff_count": 6,
+        "tail": "110000001111111111",
+        "crc_end_raw_bit": 80,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 1011586,
+        "start_us": 50579.3,
+        "id": "0x301",
+        "error": null,
+        "dlc": 5,
+        "data": "51 56 00 00 00",
+        "crc": "0x4ab3",
+        "crc_expected": "0x4ab3",
+        "crc_ok": true,
+        "stuff_count": 6,
+        "tail": "110000001111111111",
+        "crc_end_raw_bit": 80,
+        "four_bit_us": 7.8
+      }
+    ]
+  },
+  {
+    "capture": "8字节_external",
+    "edges": 48,
+    "attempts": 1,
+    "bit_us": 2.001152073732719,
+    "kbps": 499.7121473805412,
+    "patterns": [
+      [
+        "(8, '54 43 00 00 00 00 00 05', True, '101111111111111111', None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 2334749,
+        "start_us": 116737.45000000001,
+        "id": "0x301",
+        "error": null,
+        "dlc": 8,
+        "data": "54 43 00 00 00 00 00 05",
+        "crc": "0x1a19",
+        "crc_expected": "0x1a19",
+        "crc_ok": true,
+        "stuff_count": 10,
+        "tail": "101111111111111111",
+        "crc_end_raw_bit": 108,
+        "four_bit_us": 8.0
+      }
+    ]
+  },
+  {
+    "capture": "8字节_internal",
+    "edges": 87353,
+    "attempts": 1899,
+    "bit_us": 1.9503683726155456,
+    "kbps": 512.7236546903947,
+    "patterns": [
+      [
+        "(8, '54 43 00 00 00 00 00 05', True, '111111111111111111', None)",
+        1898
+      ],
+      [
+        "(None, None, None, None, None)",
+        1
+      ]
+    ],
+    "first_frames": [
+      {
+        "start_sample": 1478,
+        "start_us": 73.89999999999999,
+        "id": "0x301",
+        "error": null,
+        "dlc": 8,
+        "data": "54 43 00 00 00 00 00 05",
+        "crc": "0x1a19",
+        "crc_expected": "0x1a19",
+        "crc_ok": true,
+        "stuff_count": 10,
+        "tail": "111111111111111111",
+        "crc_end_raw_bit": 108,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 6744,
+        "start_us": 337.2,
+        "id": "0x301",
+        "error": null,
+        "dlc": 8,
+        "data": "54 43 00 00 00 00 00 05",
+        "crc": "0x1a19",
+        "crc_expected": "0x1a19",
+        "crc_ok": true,
+        "stuff_count": 10,
+        "tail": "111111111111111111",
+        "crc_end_raw_bit": 108,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 12010,
+        "start_us": 600.5,
+        "id": "0x301",
+        "error": null,
+        "dlc": 8,
+        "data": "54 43 00 00 00 00 00 05",
+        "crc": "0x1a19",
+        "crc_expected": "0x1a19",
+        "crc_ok": true,
+        "stuff_count": 10,
+        "tail": "111111111111111111",
+        "crc_end_raw_bit": 108,
+        "four_bit_us": 7.8
+      },
+      {
+        "start_sample": 17277,
+        "start_us": 863.85,
+        "id": "0x301",
+        "error": null,
+        "dlc": 8,
+        "data": "54 43 00 00 00 00 00 05",
+        "crc": "0x1a19",
+        "crc_expected": "0x1a19",
+        "crc_ok": true,
+        "stuff_count": 10,
+        "tail": "111111111111111111",
+        "crc_end_raw_bit": 108,
+        "four_bit_us": 7.8
+      }
+    ]
+  }
+]

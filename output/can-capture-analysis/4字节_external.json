@@ -1,0 +1,41 @@
+{
+  "file": "D:\\S32\\4字节\\AA 01 01 01 02 00 00.atkdl",
+  "sha256": "d182b2ead3b4664bf5da06550ac0c0375c58141573d57f4888c34d6073cf7619",
+  "sample_rate": 20000000,
+  "depth": 10000000,
+  "setting": {
+    "RLE": false,
+    "index": 6,
+    "intervalTime": 0,
+    "isBuffer": true,
+    "model": 0,
+    "selectHzIndex": 5,
+    "selectThresholdLevelIndex": 0,
+    "selectTimeIndex": 8,
+    "setHz": 20000000,
+    "setTime": 500,
+    "thresholdLevel": 1.5,
+    "triggerPosition": 10
+  },
+  "edge_count": 36,
+  "candidate_count": 1,
+  "fitted_bit_us": 2.001398601398601,
+  "fitted_kbps": 499.6505939902167,
+  "frames": [
+    {
+      "start_sample": 5321597,
+      "start_us": 266079.85000000003,
+      "id": "0x301",
+      "error": null,
+      "dlc": 4,
+      "data": "51 56 00 00",
+      "crc": "0x5dff",
+      "crc_expected": "0x5dff",
+      "crc_ok": true,
+      "stuff_count": 5,
+      "tail": "101111111111111111",
+      "crc_end_raw_bit": 71,
+      "four_bit_us": 8.049999999999999
+    }
+  ]
+}
